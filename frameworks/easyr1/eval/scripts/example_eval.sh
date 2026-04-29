@@ -16,14 +16,14 @@ export NCCL_SHM_DISABLE="${NCCL_SHM_DISABLE:-1}"
 PYTHON_BIN="${PYTHON_BIN:-${CHDFM_EASYR1_PYTHON:-python}}"
 DATA_ROOT="${DATA_ROOT:-${CHDFM_DATA_ROOT}}"
 
-TASK_NAME="${TASK_NAME:-Qwen3-VL-4B-Instruct_8_grpo_chd_hv_avsd_nonclassic_chd_v18_4gpu_visual_backbone_only}"
-HF_MODEL_PATH="${HF_MODEL_PATH:-${CHDFM_REPO_ROOT}/frameworks/easyr1/checkpoints/${TASK_NAME}/global_step_40/actor/huggingface}"
+TASK_NAME="${TASK_NAME:-qwen3_vl_4b_hv_avsd_nonclassic_chd_v21}"
+HF_MODEL_PATH="${HF_MODEL_PATH:-${CHDFM_GRPO_OUTPUT_ROOT:-${CHDFM_REPO_ROOT}/outputs/grpo}/${TASK_NAME}/global_step_40/actor/huggingface}"
 
-CHD_DATASET_ROOT="${CHD_DATASET_ROOT:-${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_bundle/processed_datasets/hv_avsd_nonclassic_gold_metrics_newextbjfc_301_zzd_xbfn}"
+CHD_DATASET_ROOT="${CHD_DATASET_ROOT:-${CHDFM_DATA_ROOT}/processed_datasets/hv_avsd_nonclassic_gold_metrics}"
 TEST_DATA_PATH="${TEST_DATA_PATH:-${CHD_DATASET_ROOT}/hf_rl_style/test}"
 OOD_DATA_PATH="${OOD_DATA_PATH:-${CHD_DATASET_ROOT}/hf_rl_style/ood}"
 
-RESULTS_BASE="${RESULTS_BASE:-${CHDFM_REPO_ROOT}/frameworks/easyr1/eval/grpo/${TASK_NAME}/default}"
+RESULTS_BASE="${RESULTS_BASE:-${CHDFM_EVAL_OUTPUT_ROOT:-${CHDFM_REPO_ROOT}/outputs/eval}/grpo/${TASK_NAME}/default}"
 
 TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE:-4}"
 GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION:-0.7}"

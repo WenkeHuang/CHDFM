@@ -54,12 +54,12 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Convert raw CHD jsonl dataset into LLaMA-Factory SFT sharegpt format.")
     parser.add_argument(
         "--input-dir",
-        default="${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30",
+        default="${CHDFM_DATA_ROOT}/raw_splits",
         help="Directory containing raw train/test/ood jsonl files.",
     )
     parser.add_argument(
         "--output-dir",
-        default="${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30_sft",
+        default="${CHDFM_DATA_ROOT}/processed_datasets/hv_avsd_nonclassic_gold_metrics",
         help="Directory to save converted sharegpt jsonl files.",
     )
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing output files.")

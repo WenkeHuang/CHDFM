@@ -3,14 +3,14 @@ model_name_or_path: ${CHDFM_MODEL_ROOT}/Qwen3-VL-4B-Instruct
 trust_remote_code: true
 
 ### dataset
-dataset_dir: ${CHDFM_REPO_ROOT}/frameworks/llamafactory/data
-media_dir: ${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30_sft
+dataset_dir: ${CHDFM_LLAMAFACTORY_DATA_DIR}
+media_dir: ${CHDFM_DATA_ROOT}/processed_datasets/hv_avsd_nonclassic_gold_metrics
 labels:
   - Normal
   - Functional Single Ventricle
   - Hypoplastic Ventricles
   - Atrioventricular Septal Defect
 
-test_jsonl: ${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30_sft/test.jsonl
-ood_jsonl: ${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30_sft/ood.jsonl
+test_jsonl: ${CHDFM_DATA_ROOT}/processed_datasets/hv_avsd_nonclassic_gold_metrics/test.jsonl
+ood_jsonl: ${CHDFM_DATA_ROOT}/processed_datasets/hv_avsd_nonclassic_gold_metrics/ood.jsonl
 progress_every: 100

@@ -16,9 +16,9 @@ if [[ -n "${WAIT_PID}" ]]; then
 fi
 
 cd "${PROJECT_ROOT}"
-TASK_NAME="qwen3_vl_4b_hv_avsd_nonclassic_math_grpo_vanilla_gbs64_r8_e10" \
-HF_MODEL_PATH="${CHDFM_REPO_ROOT}/frameworks/easyr1/checkpoints/qwen3_vl_4b_hv_avsd_nonclassic_math_grpo_vanilla_gbs64_r8_e10/global_step_40/actor/huggingface" \
-RESULTS_BASE="${CHDFM_REPO_ROOT}/frameworks/easyr1/eval/grpo/hv_avsd_nonclassic_math_vanilla_step40/temp0.5_max1024" \
+TASK_NAME="${TASK_NAME:-qwen3_vl_4b_hv_avsd_nonclassic_math_grpo_vanilla}" \
+HF_MODEL_PATH="${HF_MODEL_PATH:-${CHDFM_GRPO_OUTPUT_ROOT:-${CHDFM_REPO_ROOT}/outputs/grpo}/${TASK_NAME}/global_step_40/actor/huggingface}" \
+RESULTS_BASE="${RESULTS_BASE:-${CHDFM_EVAL_OUTPUT_ROOT:-${CHDFM_REPO_ROOT}/outputs/eval}/grpo/${TASK_NAME}_step40/temp0.5_max1024}" \
 TEMPERATURE=0.5 \
 TOP_P=1.0 \
 MAX_TOKENS=1024 \
@@ -29,4 +29,4 @@ bash "${SCRIPT_DIR}/example_eval.sh"
 
 ${CHDFM_EASYR1_PYTHON:-python} \
     "${SCRIPT_DIR}/summarize_chd_eval.py" \
-    --base-dir "${CHDFM_REPO_ROOT}/frameworks/easyr1/eval/grpo/hv_avsd_nonclassic_math_vanilla_step40/temp0.5_max1024"
+    --base-dir "${RESULTS_BASE:-${CHDFM_EVAL_OUTPUT_ROOT:-${CHDFM_REPO_ROOT}/outputs/eval}/grpo/${TASK_NAME}_step40/temp0.5_max1024}"

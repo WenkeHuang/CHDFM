@@ -22,21 +22,12 @@ def parse_args():
     )
     parser.add_argument(
         "--source-dir",
-        default=(
-            "${CHDFM_DATA_ROOT}/"
-            "chd_caseid_hv_avsd_nonclassic_purify_sup_bundle/"
-            "old-version/pre_golden_metrics/ablation_outputs/"
-            "chd_nonclassic_ablation_normal1500/hv_nonclassic_only"
-        ),
+        default="${CHDFM_DATA_ROOT}/raw_splits",
         help="Directory containing train/test/ood jsonl files.",
     )
     parser.add_argument(
         "--output-dir",
-        default=(
-            "${CHDFM_DATA_ROOT}/"
-            "chd_caseid_hv_avsd_nonclassic_purify_sup_bundle/"
-            "processed_datasets/hv_nonclassic_only_gold_metrics"
-        ),
+        default="${CHDFM_DATA_ROOT}/processed_datasets/hv_avsd_nonclassic_gold_metrics",
         help="Output directory for filtered train/test/ood jsonl files and summaries.",
     )
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing outputs.")
