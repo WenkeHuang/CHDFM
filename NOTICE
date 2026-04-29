@@ -1,0 +1,15 @@
+CHDFM clean research code release
+
+This repository contains a cleaned, data-free code release for CHDFM.
+
+The repository includes adapted components from:
+- LLaMA-Factory, licensed under Apache License 2.0.
+- EasyR1 / verl-style reinforcement learning components, licensed under Apache License 2.0.
+
+Original upstream licenses are preserved under:
+- frameworks/llamafactory/LICENSE
+- frameworks/easyr1/LICENSE
+
+This release intentionally excludes all private datasets, fetal ultrasound images,
+patient-level tables, model checkpoints, generated predictions, logs, W&B runs,
+commercial API outputs, and doctor-scoring outputs.

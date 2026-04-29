@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHD-FM</title>
+  <meta name="description" content="Diagnostic and Interpretive Gains in First Trimester Congenital Heart Disease via Foundation Models">
+  <meta property="og:title" content="CHD-FM">
+  <meta property="og:description" content="Foundation models for first-trimester congenital heart disease analysis.">
+  <meta property="og:image" content="assets/CHD_FM_Overview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --text: #2f3540;
+      --muted: #4f5968;
+      --blue: #1f89d6;
+      --dark: #333333;
+      --light: #f4f4f4;
+      --line: #e2e2e2;
+      --max: 980px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #ffffff;
+      font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 54px 0 58px;
+      text-align: center;
+    }
+
+    h1 {
+      max-width: 1080px;
+      margin: 0 auto 26px;
+      color: #2d3138;
+      font-size: clamp(38px, 5.4vw, 58px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.045em;
+    }
+
+    .affiliations {
+      margin: 0 auto;
+      color: #2f3742;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .venue {
+      margin-top: 8px;
+      color: #2f3742;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .button:hover {
+      color: #ffffff;
+      text-decoration: none;
+      background: #111111;
+    }
+
+    .section {
+      padding: 48px 0;
+    }
+
+    .section.light {
+      background: var(--light);
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      text-align: center;
+      color: #3a4048;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .abstract {
+      max-width: 790px;
+      margin: 0 auto;
+      color: #2f3742;
+      text-align: justify;
+      font-size: 18px;
+      line-height: 1.58;
+    }
+
+    .figure {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .figure.compact img {
+      max-width: 1060px;
+    }
+
+    .caption {
+      max-width: 900px;
+      margin: 14px auto 0;
+      color: #3b4350;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    .note {
+      max-width: 860px;
+      margin: 0 auto;
+      color: #3b4350;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    footer {
+      padding: 34px 0 42px;
+      color: #6a7280;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding-top: 38px;
+      }
+
+      .affiliations,
+      .venue,
+      .abstract {
+        font-size: 16px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Diagnostic and Interpretive Gains in First Trimester Congenital Heart Disease via Foundation Models</h1>
+
+      <div class="affiliations">
+        <div><sup>1</sup>School of Computer Science, Wuhan University, Wuhan, China</div>
+        <div><sup>2</sup>College of Computing and Data Science, Nanyang Technological University, Singapore</div>
+        <div><sup>3</sup>Department of Ultrasound, Beijing Obstetrics and Gynecology Hospital, Capital Medical University; Beijing Maternal and Child Health Care Hospital, Beijing, China</div>
+      </div>
+
+      <div class="venue">Manuscript, 2026</div>
+
+      <div class="buttons">
+        <a class="button" href="https://github.com/WenkeHuang/CHDFM">Code</a>
+        <a class="button" href="#overview">Overview</a>
+        <a class="button" href="#performance">Performance</a>
+        <a class="button" href="#interpretability">Interpretability</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section light">
+    <div class="container">
+      <h2>Abstract</h2>
+      <p class="abstract">Effective first-trimester screening for congenital heart disease (CHD) remains an unmet clinical need, and automated analysis is critical for clinical decision-making. Despite recent advances of foundation models in clinical workflows, the ability to analyze CHD remains limited, primarily due to the lack of CHD-oriented reasoning annotation. This paper aims to bridge this gap. Specifically, we collect a large cohort of first-trimester cardiac screenings across multiple regions in China, comprising 10,821 image-pathology pairs with clinical imaging phenotypes. Based on this cohort, we develop <strong>CHD-FM</strong>, a versatile foundation model tailored for first-trimester CHD analysis. Through a multi-stage training paradigm, including <strong>visual domain adaptation</strong> and <strong>clinical phenotypes reinforcement</strong>, CHD-FM systematically acquires disease diagnosis knowledge and reasoning interpretive capabilities for the CHD scope. In rigorous evaluations, CHD-FM consistently outperformed state-of-the-art commercial and open-source foundation models, and matched or surpassed experienced clinicians across retrospective, prospective, and external cohorts.</p>
+    </div>
+  </section>
+
+  <section id="overview" class="section">
+    <h2>Method Overview</h2>
+    <div class="figure compact">
+      <img src="assets/CHD_FM_Overview.jpg" alt="Overview of CHD-FM">
+      <p class="caption">Overview of CHD-FM for first-trimester congenital heart disease analysis.</p>
+    </div>
+  </section>
+
+  <section id="performance" class="section light">
+    <h2>Performance Comparison</h2>
+    <div class="figure">
+      <img src="assets/SOTA_Comparison.png" alt="Performance comparison with commercial and open-source models">
+      <p class="caption">Performance comparison with closed commercial models and open-source foundation models across retrospective and out-of-domain cohorts.</p>
+    </div>
+  </section>
+
+  <section id="interpretability" class="section">
+    <h2>Interpretability Assessment</h2>
+    <div class="figure">
+      <img src="assets/CHD_SOTA_Vis.png" alt="Diagnostic thinking process, confusion matrix, and clinical physician assessment">
+      <p class="caption">Diagnostic reasoning examples, confusion matrices, and clinical physician assessment of CHD-FM and comparison models.</p>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="container">
+      <h2>Code Release</h2>
+      <p class="note">The public repository is code-only and does not include fetal ultrasound images, patient tables, annotations, trained checkpoints, generated predictions, commercial API outputs, logs, or doctor-scoring results.</p>
+    </div>
+  </section>
+
+  <footer>
+    CHD-FM project page. This page is served from the CHDFM repository.
+  </footer>
+</body>
+</html>

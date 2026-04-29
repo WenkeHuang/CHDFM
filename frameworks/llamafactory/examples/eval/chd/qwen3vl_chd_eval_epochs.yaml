@@ -1,0 +1,6 @@
+python_bin: ${CHDFM_LLAMAFACTORY_PYTHON:-python}
+train_output_dir: ${CHDFM_REPO_ROOT}/frameworks/llamafactory/saves/qwen3-vl-chd/full/chd_caseid_baseline
+test_jsonl: ${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30_sft/test.jsonl
+ood_jsonl: ${CHDFM_DATA_ROOT}/chd_caseid_hv_avsd_nonclassic_purify_sup_hospital_balanced_70_30_sft/ood.jsonl
+progress_every: 100
+delete_checkpoints: true

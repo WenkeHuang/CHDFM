@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+site/
+
+# Data, images, and generated predictions
+data/
+datasets/
+images/
+media/
+*.jsonl
+*.parquet
+*.arrow
+*.csv
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+!assets/CHD_FM_Overview.jpg
+!assets/SOTA_Comparison.png
+!assets/CHD_SOTA_Vis.png
+*.tif
+*.tiff
+*.bmp
+*.gif
+*.pdf
+
+# Model and training outputs
+checkpoints/
+saves/
+outputs/
+output/
+results/
+wandb/
+swanlog/
+tensorboard_log/
+logs/
+run_logs/
+tmp*/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Local rendered configs
+*.local.yaml
+*.local.yml
+*.local.json
